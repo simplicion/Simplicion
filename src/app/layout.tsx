@@ -74,14 +74,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/black%20icon.svg", media: "(prefers-color-scheme: light)" },
-      { url: "/white%20icon.svg", media: "(prefers-color-scheme: dark)" }
+      { url: "/icon-black.svg", media: "(prefers-color-scheme: light)" },
+      { url: "/icon-white.svg", media: "(prefers-color-scheme: dark)" }
     ],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
