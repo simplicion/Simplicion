@@ -61,6 +61,27 @@ export function Footer() {
               {BRAND.subtitle}
             </p>
 
+            {/* Available Team Member */}
+            <div className="mt-6">
+              <h3 className="text-xs font-semibold tracking-[0.15em] uppercase text-text-primary mb-2">
+                Available Team Member
+              </h3>
+              <div className="flex flex-col space-y-1">
+                <a
+                  href="tel:+919540136589"
+                  className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+                >
+                  +91 95401 36589
+                </a>
+                <a
+                  href="mailto:rahulmishra9540136589@gmail.com"
+                  className="text-sm text-text-secondary hover:text-text-primary transition-colors"
+                >
+                  rahulmishra9540136589@gmail.com
+                </a>
+              </div>
+            </div>
+
             {/* Social links */}
             <div className="flex items-center gap-3 mt-6">
               {SOCIAL_LINKS.map((social) => (
