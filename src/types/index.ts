@@ -77,3 +77,31 @@ export interface LabProject {
   status: "working" | "development";
   image: string;
 }
+
+export interface JobPosting {
+  id: string;
+  title: string;
+  company: string;
+  openings: number;
+  jobType: string;
+  stipend: string;
+  duration: string;
+  location: string;
+  workingDays: string;
+  workingHours: string;
+  icon: "video" | "share-2" | "trending-up";
+  summary: string;
+  about: string[];
+  responsibilities: string[];
+  requirements: string[];
+  trainingAndGrowth: {
+    text: string;
+    highlight?: string;
+  }[];
+  conditions: {
+    label: string;
+    value: string;
+  }[];
+  whoShouldApply: string;
+  closingNote: string;
+}

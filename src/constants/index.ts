@@ -13,6 +13,7 @@ import type {
   SocialLink,
   FooterColumn,
   LabProject,
+  JobPosting,
 } from "@/types";
 
 // ---------------------------------------------------------------------------
@@ -361,4 +362,194 @@ export const LAB_PROJECTS: LabProject[] = [
     status: "development",
     image: "/og-image.png"
   },
+];
+
+// ---------------------------------------------------------------------------
+// Careers — Open Internship Positions (1 post each)
+// ---------------------------------------------------------------------------
+const INTERNSHIP_BASE = {
+  company: "Simplicion Private Limited",
+  openings: 1,
+  jobType: "Full-Time Internship",
+  stipend: "₹5,000 per month",
+  duration: "Initial 3 months",
+  location: "Gayatri Nagar, Hyderabad, Telangana",
+  workingDays: "Monday to Saturday",
+  workingHours: "9:00 AM – 6:00 PM",
+  aboutCompany:
+    "Simplicion Private Limited is an IT and technology company working on software development, digital products, creative solutions, and innovative technology projects.",
+  conditions: [
+    { label: "Monthly Stipend", value: "₹5,000" },
+    { label: "Internship Duration", value: "Initial 3 months" },
+    { label: "Working Days", value: "Monday to Saturday" },
+    { label: "Working Hours", value: "9:00 AM to 6:00 PM" },
+    { label: "Work Location", value: "Gayatri Nagar, Hyderabad" },
+    { label: "Personal Laptop", value: "Mandatory" },
+  ],
+};
+
+function createInternshipPosting(
+  fields: Omit<
+    JobPosting,
+    | "company"
+    | "openings"
+    | "jobType"
+    | "stipend"
+    | "duration"
+    | "location"
+    | "workingDays"
+    | "workingHours"
+    | "conditions"
+    | "about"
+  > & { aboutRole: string }
+): JobPosting {
+  const { aboutRole, ...rest } = fields;
+  return {
+    ...rest,
+    company: INTERNSHIP_BASE.company,
+    openings: INTERNSHIP_BASE.openings,
+    jobType: INTERNSHIP_BASE.jobType,
+    stipend: INTERNSHIP_BASE.stipend,
+    duration: INTERNSHIP_BASE.duration,
+    location: INTERNSHIP_BASE.location,
+    workingDays: INTERNSHIP_BASE.workingDays,
+    workingHours: INTERNSHIP_BASE.workingHours,
+    about: [INTERNSHIP_BASE.aboutCompany, aboutRole],
+    conditions: INTERNSHIP_BASE.conditions,
+  };
+}
+
+export const CAREER_OPENINGS: JobPosting[] = [
+  createInternshipPosting({
+    id: "video-editor-intern",
+    title: "Video Editor Intern",
+    icon: "video",
+    summary:
+      "Create engaging short-form videos, reels, advertisements, and promotional content for our digital products and brand.",
+    aboutRole:
+      "We are looking for enthusiastic and creative individuals who are genuinely interested in learning video editing and developing their skills in a professional work environment.",
+    responsibilities: [
+      "Edit videos for social media, marketing, advertisements, and promotional content.",
+      "Work on short-form videos, reels, and other creative video formats.",
+      "Assist in creating engaging and visually appealing video content.",
+      "Follow creative instructions and meet project deadlines.",
+      "Learn and implement new editing techniques.",
+      "Work closely with the creative and marketing teams.",
+    ],
+    requirements: [
+      "A personal laptop is mandatory.",
+      "Basic computer knowledge and familiarity with using digital tools.",
+      "Genuine interest in video editing and content creation.",
+      "Creativity, willingness to learn, and a positive attitude.",
+      "Basic knowledge of video editing is an advantage, but not mandatory.",
+      "Must be punctual, disciplined, and committed to learning.",
+    ],
+    trainingAndGrowth: [
+      {
+        text: "We will provide guidance and teach video editing skills to candidates who demonstrate genuine interest and willingness to learn.",
+      },
+      {
+        text: "You will get practical experience working on real-world projects.",
+      },
+      {
+        text: "You will have the opportunity to develop your creative and technical skills.",
+      },
+      {
+        highlight: "After completing 3 months,",
+        text: "candidates who demonstrate good performance, consistency, and improvement will be considered for a full-time position with a significantly better salary package.",
+      },
+    ],
+    whoShouldApply:
+      "This opportunity is ideal for freshers, students, and beginners who want to build a career in video editing. We value genuine interest, dedication, creativity, and willingness to learn more than existing editing experience.",
+    closingNote:
+      "Join Simplicion Private Limited and turn your interest in video editing into a professional skill and career.",
+  }),
+  createInternshipPosting({
+    id: "social-media-manager-intern",
+    title: "Social Media Manager Intern",
+    icon: "share-2",
+    summary:
+      "Manage social media presence, plan content calendars, grow audience engagement, and collaborate on creative brand storytelling.",
+    aboutRole:
+      "We are looking for enthusiastic and creative individuals who are genuinely interested in learning social media management and developing their skills in a professional work environment.",
+    responsibilities: [
+      "Manage and schedule daily posts across social media platforms for marketing and promotional campaigns.",
+      "Plan content calendars, write engaging captions, and research trending formats, reels, and hashtags.",
+      "Assist in growing brand visibility and engaging with online communities across platforms.",
+      "Follow creative instructions and meet project deadlines.",
+      "Learn and implement new social media growth and content strategies.",
+      "Work closely with the video editing, creative, and marketing teams.",
+    ],
+    requirements: [
+      "A personal laptop is mandatory.",
+      "Basic computer knowledge and familiarity with using social media platforms and digital tools.",
+      "Genuine interest in social media management, trends, and content creation.",
+      "Creativity, good communication, willingness to learn, and a positive attitude.",
+      "Basic knowledge of social media handling or scheduling tools is an advantage, but not mandatory.",
+      "Must be punctual, disciplined, and committed to learning.",
+    ],
+    trainingAndGrowth: [
+      {
+        text: "We will provide guidance and teach social media management skills to candidates who demonstrate genuine interest and willingness to learn.",
+      },
+      {
+        text: "You will get practical experience working on real-world projects.",
+      },
+      {
+        text: "You will have the opportunity to develop your creative, strategic, and communication skills.",
+      },
+      {
+        highlight: "After completing 3 months,",
+        text: "candidates who demonstrate good performance, consistency, and improvement will be considered for a full-time position with a significantly better salary package.",
+      },
+    ],
+    whoShouldApply:
+      "This opportunity is ideal for freshers, students, and beginners who want to build a career in social media management. We value genuine interest, dedication, creativity, and willingness to learn more than existing management experience.",
+    closingNote:
+      "Join Simplicion Private Limited and turn your interest in social media into a professional skill and career.",
+  }),
+  createInternshipPosting({
+    id: "digital-marketing-intern",
+    title: "Digital Marketing Intern",
+    icon: "trending-up",
+    summary:
+      "Support online marketing campaigns, SEO, performance analytics, and digital growth initiatives for our products and solutions.",
+    aboutRole:
+      "We are looking for enthusiastic and creative individuals who are genuinely interested in learning digital marketing and developing their skills in a professional work environment.",
+    responsibilities: [
+      "Assist in planning and executing digital marketing campaigns for products, advertisements, and promotions.",
+      "Support SEO, keyword research, content optimization, and online outreach activities.",
+      "Help track campaign performance metrics and prepare regular insights.",
+      "Follow creative and strategic instructions and meet project deadlines.",
+      "Learn and implement new digital marketing tools and growth techniques.",
+      "Work closely with the creative, video editing, and social media teams.",
+    ],
+    requirements: [
+      "A personal laptop is mandatory.",
+      "Basic computer knowledge and familiarity with using digital tools.",
+      "Genuine interest in digital marketing, online growth, and brand promotion.",
+      "Creativity, willingness to learn, and a positive attitude.",
+      "Basic knowledge of digital marketing, SEO, or analytics is an advantage, but not mandatory.",
+      "Must be punctual, disciplined, and committed to learning.",
+    ],
+    trainingAndGrowth: [
+      {
+        text: "We will provide guidance and teach digital marketing skills to candidates who demonstrate genuine interest and willingness to learn.",
+      },
+      {
+        text: "You will get practical experience working on real-world projects.",
+      },
+      {
+        text: "You will have the opportunity to develop your creative, analytical, and technical skills.",
+      },
+      {
+        highlight: "After completing 3 months,",
+        text: "candidates who demonstrate good performance, consistency, and improvement will be considered for a full-time position with a significantly better salary package.",
+      },
+    ],
+    whoShouldApply:
+      "This opportunity is ideal for freshers, students, and beginners who want to build a career in digital marketing. We value genuine interest, dedication, creativity, and willingness to learn more than existing marketing experience.",
+    closingNote:
+      "Join Simplicion Private Limited and turn your interest in digital marketing into a professional skill and career.",
+  }),
 ];
